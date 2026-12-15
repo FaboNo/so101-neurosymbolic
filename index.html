@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neuro-Symbolic Task Planning for Low-Cost Robotic Manipulation</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f9fc;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --border: #e5e7eb;
+      --ok: #047857;
+      --warn: #b45309;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 0.75rem;
+      font-weight: 700;
+    }
+    .authors {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .affiliation {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      background: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent); }
+    section {
+      margin-top: 2.75rem;
+    }
+    h2 {
+      font-size: 1.45rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .teaser-box, .figure-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1.25rem;
+    }
+    video, img {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+      background: #000;
+    }
+    img { background: #fff; }
+    .caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+    }
+    .abstract {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      padding: 1.1rem 1.35rem;
+      border-radius: 0 8px 8px 0;
+      text-align: justify;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      margin: 0.5rem 0 0.35rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .badge-ok { background: #d1fae5; color: var(--ok); }
+    .badge-rec { background: #fef3c7; color: var(--warn); }
+    .badge-err { background: #fee2e2; color: var(--err); }
+    pre {
+      background: #111827;
+      color: #f9fafb;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .copy-btn {
+      float: right;
+      background: #374151;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- EN-TÊTE -->
+    <header>
+      <h1>Perception-Decoupled Neuro-Symbolic Task Planning for Low-Cost Robotic Manipulation</h1>
+      <div class="authors">Fabrice Noreils<sup>1</sup></div>
+      <div class="affiliation"><sup>1</sup>Affiliation / Institution</div>
+      <div class="links">
+        <a class="btn" href="#paper">Paper (arXiv)</a>
+        <a class="btn" href="https://github.com/YOUR_USERNAME/YOUR_REPO" target="_blank">Code (GitHub)</a>
+        <a class="btn" href="#videos">Rollout Videos</a>
+        <a class="btn" href="#bibtex">BibTeX</a>
+      </div>
+
+      <div class="teaser-box">
+        <video controls muted loop playsinline poster="assets/fig_architecture.png">
+          <source src="assets/videos/teaser.mp4" type="video/mp4" />
+        </video>
+        <p class="caption">
+          <strong>Overview:</strong> End-to-end execution on a low-cost SO-101 arm combining local Qwen3-VL symbolic planning, fast edge segmentation (YOLOv8-seg &lt; 15 ms), differential HSV LED state monitoring, and hybrid ACT / spline-interpolated primitives.
+        </p>
+      </div>
+    </header>
+
+    <!-- ABSTRACT -->
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <div class="abstract">
+        Deploying Vision-Language Models (VLMs) directly for closed-loop robotic manipulation on low-cost hardware faces severe latency bottlenecks, spatial hallucination, and mechanical hysteresis. We present a perception-decoupled neuro-symbolic architecture deployed on an SO-101 robotic arm. Rather than querying the VLM for metric coordinates, visual inference is strictly partitioned: specialized edge modules (YOLOv8-seg, optical-kinematic drift compensation, and differential HSV indicator monitoring) ground the workspace into auditable categorical predicates in under 15 ms, while a local Qwen3-VL planner synthesizes executable state machines with deterministic safety guardrails and closed-loop recovery fallbacks.
+      </div>
+
+      <div class="figure-box">
+        <img src="assets/fig_architecture.png" alt="System Architecture" />
+        <p class="caption">
+          <strong>Figure 1:</strong> Dual-process architecture separating high-level symbolic planning (Process 1: Qwen3-VL + LangGraph) from real-time perception and smooth trajectory execution (Process 2: ZeroMQ IPC, YOLOv8-seg, ACT policies, and cubic-spline IK primitives).
+        </p>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE OVERVIEW -->
+    <section id="architecture">
+      <h2>System Architecture</h2>
+      <p>
+        To achieve reliable long-horizon manipulation on low-cost hardware (SO-101) without suffering from VLM inference latency (1.5–3.0&nbsp;s) or spatial hallucinations, our framework strictly decouples <strong>high-level symbolic reasoning</strong> from <strong>real-time geometric and photometric grounding</strong> across two asynchronous processes:
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-ok">Process 1 &bull; Deliberative Layer</span>
+          <h3>Symbolic VLM Planner (Qwen3-VL + LangGraph)</h3>
+          <p class="caption">
+            Receives compact categorical world states (e.g., <code>PARTIALLY_OPEN</code>, <code>STEADY_YELLOW</code>, <code>green_gravity_33</code>) rather than raw pixel coordinates. Synthesizes executable state machines with deterministic precondition guardrails, object-permanence memory, and automatic recovery fallbacks.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-rec">Process 2 &bull; Reactive Edge Layer</span>
+          <h3>Fast Perception &amp; Hybrid Control (&lt; 15 ms)</h3>
+          <p class="caption">
+            Communicates via ZeroMQ IPC. Combines TensorRT-accelerated <strong>YOLOv8-seg</strong> instance segmentation, planar homography with optical-kinematic drift compensation, differential HSV (&Delta;V) LED monitoring, and hybrid <strong>ACT visuomotor policies</strong> paired with <strong>cubic-spline IK primitives</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXEMPLE DE PLAN SYMBOLIQUE SYNTHÉTISÉ -->
+    <section id="symbolic-plan">
+      <h2>Symbolic Plan Synthesis &amp; Execution Trace</h2>
+      <p>
+        Given a natural-language instruction and the categorical world state grounded by Process&nbsp;2, <strong>Qwen3-VL</strong> synthesizes an auditable finite-state plan with explicit preconditions, conditional runtime branching, and bounded retry transitions.
+      </p>
+
+      <div class="grid-2">
+        <!-- Colonne gauche : Entrée perceptuelle & Instruction -->
+        <div class="card">
+          <span class="badge badge-rec">Input &bull; Grounded State + Goal</span>
+          <h3>1. Symbolic World State &amp; User Instruction</h3>
+          <pre style="margin-top: 0.6rem; font-size: 0.82rem;">Goal: "Inspect the incoming part and sort it into the matching chute."
+
+Grounded Perception (Process 2 @ &lt;15 ms):
+{
+  "pick_area":     "pick_area_busy",
+  "check_area":    "check_area_free",
+  "green_gravity": "green_gravity_33",
+  "red_gravity":   "red_gravity_33",
+  "led_state":     "STEADY_YELLOW"
+}</pre>
+          <p class="caption">
+            <strong>Guardrail verification:</strong> Both gravity chutes are at 33% capacity (below the 100% overflow threshold) and the inspection table is clear, satisfying all execution preconditions.
+          </p>
+        </div>
+
+        <!-- Colonne droite : Plan généré & Trace -->
+        <div class="card">
+          <span class="badge badge-ok">Output &bull; Synthesized State Machine</span>
+          <h3>2. Executable Plan with Conditional Branching</h3>
+          <pre style="margin-top: 0.6rem; font-size: 0.82rem;">[S1] spline_pick_and_place(pick_area -&gt; check_area)
+      └─ verify: check_area == "check_area_busy" (retry &le; 2)
+[S2] press_start_button()
+      └─ wait_until: led_state != "STEADY_YELLOW"
+[S3] branch on led_state:
+      ├─ if "STEADY_GREEN":
+      │    └─ spline_route(check_area -&gt; green_gravity)
+      └─ if "STEADY_RED":
+           └─ spline_route(check_area -&gt; red_gravity)
+[S4] verify chute fill-level increment &rarr; DONE</pre>
+          <p class="caption">
+            <strong>Runtime adaptability:</strong> The VLM is not re-queried during low-level motion; Process&nbsp;2 executes the state transitions deterministically and only escalates if a post-condition fails.
+          </p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SCÉNARIO 1 : TIROIR (8 VIDÉOS : RANGEMENT & EXTRACTION) -->
+    <section id="videos">
+      <h2>Scenario 1: Constrained Drawer Manipulation &amp; Failure Analysis</h2>
+      <p>
+        Qualitative rollouts across two complementary tasks (<strong>Storing</strong> and <strong>Retrieving</strong> a cube), illustrating nominal execution, context-aware adaptation, closed-loop recovery, and representative failure modes on the low-cost SO-101 arm.
+      </p>
+
+      <h3>Sub-Task A: Storing the Cube (Put Cube in Drawer)</h3>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-ok">Nominal + Residual Offset</span>
+          <video controls muted loop playsinline>
+            <source src="assets/videos/s1_put_closed_ok.mp4" type="video/mp4" />
+          </video>
+          <h3>1. Closed Initial State &rarr; Complete Cycle</h3>
+          <p class="caption">Opens closed drawer via ACT, inserts cube with drift-compensated IK, and closes drawer (with minor residual gap from servo compliance).</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-rec">Adaptive Planning</span>
+          <video controls muted loop playsinline>
+            <source src="assets/videos/s1_put_partial_ok.mp4" type="video/mp4" />
+          </video>
+          <h3>2. Partially Open Initial State &rarr; Insertion</h3>
+          <p class="caption">Detects <code>PARTIALLY_OPEN</code> state, extends opening via <code>act_open_drawer_more</code>, places cube, and closes.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-rec">Retry &amp; Non-Prehensile Push</span>
+          <video controls muted loop playsinline>
+            <source src="assets/videos/s1_put_edge_ok.mp4" type="video/mp4" />
+          </video>
+          <h3>3. Opening Retry &amp; Incidental Push Closure</h3>
+          <p class="caption">Initial drawer opening fails before a closed-loop ACT retry succeeds; during closing, the gripper misses the handle but inadvertently pushes the drawer shut via incidental contact.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-err">Policy Drift (OOD)</span>
+          <video controls muted loop playsinline>
+            <source src="assets/videos/s1_put_open_fail.mp4" type="video/mp4" />
+          </video>
+          <h3>4. Visuomotor Policy Drift After Missed Grasp</h3>
+          <p class="caption">After an initial grasp miss, the imitation policy (ACT) enters an out-of-distribution state and exhibits spatial drift—motivating our hybrid design that delegates precise grasping to drift-compensated IK.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 2rem;">Sub-Task B: Retrieving the Cube (Pick Cube from Drawer)</h3>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-ok">Nominal Execution</span>
+          <video controls muted loop playsinline>
+            <source src="assets/videos/s1_pick_closed_ok.mp4" type="video/mp4" />
+          </video>
+          <h3>1. Closed Initial State &rarr; Retrieval</h3>
+          <p class="caption">Full nominal sequence: drawer opening, eye-in-hand homography localization, cube extraction, and drawer closing.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-rec">Closed-Loop Recovery</span>
+          <video controls muted loop playsinline>
+            <source src="assets/videos/s1_pick_partial_ok.mp4" type="video/mp4" />
+          </video>
+          <h3>2. Partially Open Recovery</h3>
+          <p class="caption">Overhead YOLOv8-seg detects insufficient opening area and triggers <code>act_open_drawer_more</code> before target acquisition.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-rec">Multi-Step Recovery</span>
+          <video controls muted loop playsinline>
+            <source src="assets/videos/s1_pick_retry_ok.mp4" type="video/mp4" />
+          </video>
+          <h3>3. Perturbation-Assisted Re-Grasp</h3>
+          <p class="caption">Initial grasp attempt fails, but incidental gripper contact shifts the cube into a more accessible pose inside the drawer, enabling the closed-loop retry to succeed.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-err">Physical Interaction Failure</span>
+          <video controls muted loop playsinline>
+            <source src="assets/videos/s1_pick_premature_close.mp4" type="video/mp4" />
+          </video>
+          <h3>4. Inadvertent Drawer Closure During Grasp</h3>
+          <p class="caption">During the descent trajectory, gripper contact with the drawer rim accidentally pushes the unlatched drawer shut, occluding the target and forcing a recovery cycle.</p>
+        </div>
+      </div>
+    </section>
+    <!-- BIBTEX -->
+    <section id="bibtex">
+      <h2>BibTeX</h2>
+      <pre id="bibtex-code"><button class="copy-btn" onclick="copyBibtex()">Copy</button>@article{fabrice2026neurosymbolic,
+  title   = {Perception-Decoupled Neuro-Symbolic Task Planning for Low-Cost Robotic Manipulation},
+  author  = {Fabrice, [Last Name]},
+  journal = {arXiv preprint arXiv:26XX.XXXXX},
+  year    = {2026}
+}</pre>
+    </section>
+
+    <footer>
+      Template adapted for academic robotics dissemination. Source code and models will be released upon publication.
+    </footer>
+  </div>
+
+  <script>
+    function copyBibtex() {
+      const text = document.getElementById("bibtex-code").innerText.replace("Copy", "").trim();
+      navigator.clipboard.writeText(text);
+    }
+  </script>
+</body>
+</html>
