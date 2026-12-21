@@ -403,11 +403,11 @@ Grounded Perception (Process 2 @ &lt;15 ms):
             The learned ACT policy places the cube accurately into the rotary-indexing plate slot, but exhibits slower execution speed compared to the analytical IK solver.
           </p>
           <pre id="pred-s2-act-ok" class="caption" style="background:#111827;color:#e5e7eb;padding:0.65rem;border-radius:6px;margin-top:0.5rem;font-size:0.78rem;">
-            pick_area:     pick_area_busy
-            check_area:    check_area_free
-            green_gravity: green_gravity_66
-            red_gravity:   red_gravity_free
-            led_state:     SWITCH OFF</pre>
+pick_area:     pick_area_busy
+check_area:    check_area_free
+green_gravity: green_gravity_66
+red_gravity:   red_gravity_free
+led_state:     SWITCH OFF</pre>
         </div>
 
         <!-- Vidéo 2 : Écueil ACT (dérive) -->
@@ -421,23 +421,27 @@ Grounded Perception (Process 2 @ &lt;15 ms):
             We tried to implement an IK solution to place the cube on the rotating checking platform but it was very hard to tune.
           </p>
           <pre id="pred-s2-act-fail" class="caption" style="background:#111827;color:#e5e7eb;padding:0.65rem;border-radius:6px;margin-top:0.5rem;font-size:0.78rem;">
-            pick_area:     pick_area_busy
-            check_area:    check_area_free  [FAIL: retry]
-            led_state:     SWITCH OFF
-            status:        ERROR_PICK_TO_CHECK_FAILED</pre>
+pick_area:     pick_area_busy
+check_area:    check_area_free  [FAIL: retry]
+led_state:     SWITCH OFF
+status:        ERROR_PICK_TO_CHECK_FAILED</pre>
         </div>
 
-        <!-- Vidéo 3 : LED Rouge / Verte (placeholder en attendant la lampe) -->
+        <!-- Vidéo 3 : Séquence complète -> rejet goulotte rouge -->
         <div class="card">
-          <span class="badge badge-rec">Coming Soon &bull; Hardware Pending</span>
-          <div style="background:#111827;color:#9ca3af;border-radius:6px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;font-size:0.9rem;">
-            Video pending replacement of the red indicator LED.<br />
-            Will demonstrate <code>STEADY_GREEN</code> &rarr; green bin &amp; <code>STEADY_RED</code> &rarr; red bin branching.
-          </div>
-          <h3>3. Red / Green LED Branching</h3>
+          <span class="badge badge-rec">Closed-Loop &bull; Red Gravity Sort</span>
+          <video id="s2_cube_rouge" controls muted loop playsinline>
+            <source src="assets/videos/s2_cube_rouge.mp4" type="video/mp4" />
+          </video>
+          <h3>3. Inspection &amp; Red Chute Sorting</h3>
           <p class="caption">
-            Illustrates closed-loop verdict polling via <code>LedStateDetector</code> and conditional routing to either <code>ik_green_gravity</code> (OK) or <code>ik_red_gravity</code> (NOK).
+            The cube moves from the pick area to the check area, triggers the inspection LED sequence (<code>YELLOW ON</code> &rarr; <code>RED ON</code> &rarr; <code>SWITCH OFF</code>), and is routed to the red gravity chute (<code>red_gravity_33</code>).
           </p>
+          <pre id="pred-s2-video3" class="caption" style="background:#111827;color:#e5e7eb;padding:0.65rem;border-radius:6px;margin-top:0.5rem;font-size:0.78rem;">pick_area:     pick_area_busy
+check_area:    check_area_free
+green_gravity: green_gravity_66
+red_gravity:   red_gravity_free
+led_state:     SWITCH OFF</pre>
         </div>
 
         <!-- Vidéo 4 : Gravitaire plein -> retrait -> reprise -->
@@ -520,6 +524,35 @@ check_area:    check_area_free</pre>
           {
             t: 7,
             text: "pick_area:     pick_area_busy\ncheck_area:    check_area_nok  [FAIL]\ngreen_gravity: green_gravity_66\nred_gravity:   red_gravity_free\nled_state:     SWITCH OFF"
+          }
+        ]
+      },
+      "s2_cube_rouge": {
+        target: "pred-s2-video3",
+        events: [
+          {
+            t: 0,
+            text: "pick_area:     pick_area_busy\ncheck_area:    check_area_free\ngreen_gravity: green_gravity_66\nred_gravity:   red_gravity_free\nled_state:     SWITCH OFF"
+          },
+          {
+            t: 18,
+            text: "pick_area:     pick_area_free\ncheck_area:    check_area_busy\ngreen_gravity: green_gravity_66\nred_gravity:   red_gravity_free\nled_state:     SWITCH OFF"
+          },
+          {
+            t: 27,
+            text: "pick_area:     pick_area_free\ncheck_area:    check_area_busy\ngreen_gravity: green_gravity_66\nred_gravity:   red_gravity_free\nled_state:     YELLOW ON"
+          },
+          {
+            t: 34,
+            text: "pick_area:     pick_area_free\ncheck_area:    check_area_busy\ngreen_gravity: green_gravity_66\nred_gravity:   red_gravity_free\nled_state:     RED ON"
+          },
+          {
+            t: 37,
+            text: "pick_area:     pick_area_free\ncheck_area:    check_area_busy\ngreen_gravity: green_gravity_66\nred_gravity:   red_gravity_free\nled_state:     SWITCH OFF"
+          },
+          {
+            t: 44,
+            text: "pick_area:     pick_area_free\ncheck_area:    check_area_busy\ngreen_gravity: green_gravity_66\nred_gravity:   red_gravity_33\nled_state:     SWITCH OFF"
           }
         ]
       },
